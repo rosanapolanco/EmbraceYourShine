@@ -1,0 +1,34 @@
+/* Additions for the GitHub Pages build */
+
+/* The page builder hid animated blocks until its own script revealed them.
+   Show them, and let site.js fade them in as they scroll into view. */
+#dmRoot [data-anim-desktop],
+#dmRoot [data-anim-extended],
+#dmRoot .dmNewParagraph[data-anim-desktop],
+#dmRoot .dmNewParagraph[data-anim-extended] {
+  visibility: visible !important;
+}
+#dmRoot.js-reveal [data-anim-desktop]:not(.is-revealed),
+#dmRoot.js-reveal [data-anim-extended]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+#dmRoot.js-reveal [data-anim-desktop],
+#dmRoot.js-reveal [data-anim-extended] {
+  transition: opacity .7s ease-out, transform .7s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  #dmRoot.js-reveal [data-anim-desktop],
+  #dmRoot.js-reveal [data-anim-extended] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* Form status line */
+.form-status {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
